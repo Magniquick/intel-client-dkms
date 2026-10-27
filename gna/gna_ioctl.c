@@ -158,7 +158,7 @@ int gna_getparam_ioctl(struct drm_device *dev, void *data,
 }
 
 static struct drm_gem_shmem_object *
-drm_gem_shmem_create_with_handle(struct drm_file *file_priv,
+gna_gem_shmem_create_with_handle(struct drm_file *file_priv,
 				struct drm_device *dev, size_t size,
 				uint32_t *handle)
 {
@@ -189,7 +189,7 @@ int gna_gem_new_ioctl(struct drm_device *dev, void *data,
 	struct gna_gem_object *gnagemo;
 	union gna_gem_new *args = data;
 
-	drmgemshm = drm_gem_shmem_create_with_handle(file, dev, args->in.size,
+	drmgemshm = gna_gem_shmem_create_with_handle(file, dev, args->in.size,
 						&args->out.handle);
 
 	if (IS_ERR(drmgemshm))
