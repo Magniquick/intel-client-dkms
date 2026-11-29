@@ -155,11 +155,8 @@ static int gna_copy_gmm_config(struct gna_device *gna_priv,
 	drmgemo = &buffer->gem->base.base;
 
 	ret = drm_gem_vmap(drmgemo, &vmap);
-
-	if (!ret) {
-		ret = -ENOMEM;
+	if (ret)
 		return ret;
-	}
 
 	gmm_desc = (u8 *)vmap.vaddr + (mmu_offset - memory_offset);
 	memcpy(&hwdesc->xnn_config, gmm_desc, sizeof(struct gna_xnn_descriptor));
